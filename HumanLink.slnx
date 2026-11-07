@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HumanLink.API/HumanLink.API.csproj" />
+  <Project Path="HumanLink.Domain/HumanLink.Domain.csproj" />
+  <Project Path="HumanLink.Infrastructure/HumanLink.Infrastructure.csproj" />
+</Solution>
