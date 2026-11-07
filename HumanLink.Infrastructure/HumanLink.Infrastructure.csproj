@@ -7,7 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HumanLink.Domain\HumanLink.Domain.csproj" />
+    <ProjectReference Include="..\HumanLink.Application\HumanLink.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
+    <Folder Include="DependencyInjection\" />
+    <Folder Include="Repositories\" />
   </ItemGroup>
 
 </Project>

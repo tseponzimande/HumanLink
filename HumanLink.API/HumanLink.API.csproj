@@ -12,10 +12,11 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
+    <Folder Include="Middleware\" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HumanLink.Domain\HumanLink.Domain.csproj" />
+    <ProjectReference Include="..\HumanLink.Application\HumanLink.Application.csproj" />
     <ProjectReference Include="..\HumanLink.Infrastructure\HumanLink.Infrastructure.csproj" />
   </ItemGroup>
 
