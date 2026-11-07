@@ -1,6 +1,1 @@
 @HumanLink.API_HostAddress = http://localhost:5142
-
-GET {{HumanLink.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
