@@ -1,1 +1,1 @@
-﻿
+﻿global using HumanLink.Infrastructure.DependencyInjection;
