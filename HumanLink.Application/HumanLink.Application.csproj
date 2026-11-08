@@ -13,12 +13,10 @@
   <ItemGroup>
     <Folder Include="DTOs\" />
     <Folder Include="Interfaces\" />
-    <Folder Include="IRepositories\" />
     <Folder Include="Mapping\" />
     <Folder Include="Helpers\" />
     <Folder Include="DependencyInjection\" />
     <Folder Include="Services\" />
-    <Folder Include="UnitOfWork\" />
   </ItemGroup>
 
 </Project>
