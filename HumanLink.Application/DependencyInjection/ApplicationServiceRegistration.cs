@@ -1,0 +1,12 @@
+﻿namespace HumanLink.Application.DependencyInjection
+{
+    public static class ApplicationServiceRegistration
+    {
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
+
+            return services;
+        }
+    }
+}
