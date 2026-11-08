@@ -4,3 +4,6 @@ global using System.Linq.Expressions;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 global using HumanLink.Infrastructure.Data;
+global using HumanLink.Application.IRepositories;
+global using HumanLink.Application.UnitOfWork;
+global using HumanLink.Infrastructure.Repositories;
