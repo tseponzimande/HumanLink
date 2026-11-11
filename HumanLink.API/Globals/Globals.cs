@@ -1,2 +1,9 @@
 ﻿global using HumanLink.Infrastructure.DependencyInjection;
 global using HumanLink.Application.DependencyInjection;
+global using HumanLink.Application.DTOs.Common;
+global using HumanLink.Application.Exceptions;
+global using HumanLink.Domain.Constants;
+global using System.Net;
+global using System.Text.Json;
+global using HumanLink.API.Middleware;
+global using Microsoft.AspNetCore.Mvc;
