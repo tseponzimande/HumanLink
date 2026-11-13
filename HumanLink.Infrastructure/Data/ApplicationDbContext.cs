@@ -1,7 +1,13 @@
 ﻿namespace HumanLink.Infrastructure.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
     {
+        #region Configure Tables
+
+
+        #endregion
+
         #region Model configuration
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -67,6 +73,19 @@
                         entry.Entity.DeletedAt = now;
                         entry.Entity.UpdatedAt = now;
                         break;
+                }
+            }
+
+            foreach (var entry in ChangeTracker.Entries<User>())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    entry.Entity.CreatedAt = now;
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    entry.Property(u => u.CreatedAt).IsModified = false;
+                    entry.Entity.UpdatedAt = now;
                 }
             }
         }

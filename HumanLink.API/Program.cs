@@ -21,6 +21,9 @@ builder.Services.AddOpenApi();
 #endregion
 
 #region Layers
+
+builder.Services.AddDataProtection();
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
