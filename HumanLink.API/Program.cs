@@ -1,6 +1,6 @@
 var builder = WebApplication.CreateBuilder(args);
 
-#region Controllers + make validation errors use our ApiResponse shape
+#region Controllers
 builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(options =>
     {
@@ -21,15 +21,17 @@ builder.Services.AddOpenApi();
 #endregion
 
 #region Layers
-
-builder.Services.AddDataProtection();
-
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 #endregion
 
-#region CORS (so Angular on localhost:4200 can call the API)
+#region JWT authentication
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
+#endregion
+
+#region CORS
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
 {
@@ -45,10 +47,13 @@ builder.Services.AddCors(options =>
 builder.Services.AddHealthChecks();
 
 #endregion
-
 var app = builder.Build();
 
-#region Must be first so it catches errors from everything after it
+#region Roles + admin user
+await DbSeeder.SeedAsync(app.Services);
+
+#endregion
+
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
@@ -61,15 +66,14 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-#endregion
-
 app.UseHttpsRedirection();
 
 app.UseCors("AllowAngular");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 app.MapHealthChecks("/health");
-app.MapGet("/", () => Results.Redirect("/swagger"));
+
 app.Run();

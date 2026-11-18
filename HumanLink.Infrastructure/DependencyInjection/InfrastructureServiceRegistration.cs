@@ -27,8 +27,27 @@
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
+            services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
+
+            #region Register Services
+
+            services.AddScoped<ITokenService, TokenService>();
+
+            #endregion
+
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+            #region Register Repositories
+
+            services.AddScoped<ITokenRepository, TokenRepository>();
+
+            #endregion
+
+            #region Unit Of Work
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            #endregion
 
             return services;
         }

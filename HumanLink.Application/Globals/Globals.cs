@@ -3,3 +3,7 @@ global using HumanLink.Domain.Constants;
 global using AutoMapper;
 global using Microsoft.Extensions.DependencyInjection;
 global using HumanLink.Application.Mapping;
+global using HumanLink.Application.DTOs.Auth;
+global using HumanLink.Domain.Entities;
+global using HumanLink.Application.DTOs.Auth.Records;
+global using HumanLink.Application.IRepositories;
