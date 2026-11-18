@@ -7,8 +7,11 @@ namespace HumanLink.Infrastructure.Data.Seeding
             using var scope = services.CreateScope();
 
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
             var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+
             var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DbSeeder");
 
             await SeedRolesAsync(roleManager, logger);

@@ -4,6 +4,8 @@
     {
         #region Properties and fields
 
+        ITokenRepository TokenRepository { get; }
+
         #endregion
 
         #region Methods

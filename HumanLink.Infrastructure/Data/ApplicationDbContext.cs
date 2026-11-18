@@ -1,9 +1,10 @@
 ﻿namespace HumanLink.Infrastructure.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
     {
         #region Configure Tables
+
+        public DbSet<RefreshToken> RefreshTokens { get; set; } = null!;
 
 
         #endregion
@@ -63,7 +64,7 @@
                         break;
 
                     case EntityState.Modified:
-                        entry.Property(e => e.CreatedAt).IsModified = false;
+                        entry.Property(e => e.CreatedAt).IsModified = false; 
                         entry.Entity.UpdatedAt = now;
                         break;
 
