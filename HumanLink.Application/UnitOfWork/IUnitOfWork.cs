@@ -4,7 +4,7 @@
     {
         #region Properties and fields
 
-        ITokenRepository TokenRepository { get; }
+        ITokenRepository Token { get; }
 
         #endregion
 
