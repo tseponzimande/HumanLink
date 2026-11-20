@@ -4,7 +4,9 @@
     {
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
-            services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
+            services.AddAutoMapper(cfg => cfg.AddMaps(typeof(MappingProfile).Assembly));
+
+            services.AddScoped<IAuthService, AuthService>();
 
             return services;
         }

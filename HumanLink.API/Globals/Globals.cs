@@ -14,3 +14,6 @@ global using Microsoft.AspNetCore.Authentication.JwtBearer;
 global using Microsoft.IdentityModel.Tokens;
 global using System.Security.Claims;
 global using System.Text;
+global using HumanLink.Application.Interfaces;
+global using HumanLink.Application.DTOs.Auth;
+global using Microsoft.AspNetCore.Authorization;

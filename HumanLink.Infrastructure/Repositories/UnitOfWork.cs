@@ -11,7 +11,7 @@
 
         #region Properties
 
-        public ITokenRepository TokenRepository => _tokenRepository;
+        public ITokenRepository Token => _tokenRepository;
 
         #endregion
 

@@ -30,7 +30,7 @@ namespace HumanLink.Infrastructure.Services
 
             var token = new JsonWebTokenHandler().CreateToken(descriptor);
 
-            return new AccessTokenResult(token, expiresAt);
+            return new AccessTokenResult { Token = token, ExpiresAt = expiresAt };
         }
 
         public string GenerateRefreshToken()

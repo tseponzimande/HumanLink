@@ -22,5 +22,5 @@ global using Microsoft.IdentityModel.Tokens;
 global using System.Security.Claims;
 global using System.Security.Cryptography;
 global using System.Text;
-global using HumanLink.Application.DTOs.Auth.Records;
 global using HumanLink.Infrastructure.Services;
+global using HumanLink.Application.DTOs.Auth;
