@@ -1,9 +1,7 @@
-﻿namespace HumanLink.Application.DTOs.Auth
+﻿namespace HumanLink.Application.DTOs.Auth.Requests
 {
-    public class UserDto
+    public class RegisterDto
     {
-        public Guid UserId { get; set; }
-
         [Required(ErrorMessage = "First name is required.")]
         [StringLength(100)]
         public string FirstName { get; set; } = string.Empty;
@@ -33,7 +31,5 @@
         [Required(ErrorMessage = "Please confirm your password.")]
         [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; } = string.Empty;
-
-        public List<string> role = [];
     }
 }

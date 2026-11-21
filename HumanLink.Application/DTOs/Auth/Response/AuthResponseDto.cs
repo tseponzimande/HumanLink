@@ -1,4 +1,4 @@
-﻿namespace HumanLink.Application.DTOs.Auth
+﻿namespace HumanLink.Application.DTOs.Auth.Response
 {
     public class AuthResponseDto
     {
