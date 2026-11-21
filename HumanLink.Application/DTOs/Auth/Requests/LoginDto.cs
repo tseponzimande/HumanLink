@@ -1,4 +1,4 @@
-﻿namespace HumanLink.Application.DTOs.Auth
+﻿namespace HumanLink.Application.DTOs.Auth.Requests
 {
     public class LoginDto
     {

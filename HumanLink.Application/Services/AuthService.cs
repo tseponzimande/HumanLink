@@ -1,4 +1,7 @@
-﻿namespace HumanLink.Application.Services
+﻿using HumanLink.Application.DTOs.Auth.Requests;
+using HumanLink.Application.DTOs.Auth.Response;
+
+namespace HumanLink.Application.Services
 {
     public class AuthService(UserManager<User> userManager, ITokenService tokenService, IUnitOfWork unitOfWork, IMapper mapper, ILogger<AuthService> logger ) : IAuthService
     {

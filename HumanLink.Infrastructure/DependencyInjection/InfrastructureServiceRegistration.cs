@@ -28,26 +28,15 @@
                 .AddDefaultTokenProviders();
 
             services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
-
-            #region Register Services
-
             services.AddScoped<ITokenService, TokenService>();
 
-            #endregion
+            services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
+            services.Configure<AppSettings>(configuration.GetSection(AppSettings.SectionName));
+            services.AddScoped<IEmailService, EmailService>();
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-
-            #region Register Repositories
-
             services.AddScoped<ITokenRepository, TokenRepository>();
-
-            #endregion
-
-            #region Unit Of Work
-
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-            #endregion
 
             return services;
         }

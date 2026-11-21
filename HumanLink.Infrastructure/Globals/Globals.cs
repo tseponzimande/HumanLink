@@ -24,3 +24,8 @@ global using System.Security.Cryptography;
 global using System.Text;
 global using HumanLink.Infrastructure.Services;
 global using HumanLink.Application.DTOs.Auth;
+global using MailKit.Net.Smtp;
+global using MailKit.Security;
+global using MimeKit;
+global using MailKit;
+global using HumanLink.Application.DTOs.Auth.Response;

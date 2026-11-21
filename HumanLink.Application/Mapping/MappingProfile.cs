@@ -1,4 +1,7 @@
-﻿namespace HumanLink.Application.Mapping
+﻿using HumanLink.Application.DTOs.Auth.Requests;
+using HumanLink.Application.DTOs.Auth.Response;
+
+namespace HumanLink.Application.Mapping
 {
     public class MappingProfile : Profile
     {
