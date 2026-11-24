@@ -1,0 +1,25 @@
+﻿namespace HumanLink.Domain.Constants
+{
+    public static class ErrorMessages
+    {
+        public const string NotFound = "The requested resource was not found.";
+        public const string Unauthorized = "You are not authorised to perform this action.";
+        public const string Forbidden = "You do not have permission to access this resource.";
+        public const string ValidationFailed = "One or more validation errors occurred.";
+        public const string InternalServerError = "Something went wrong. Please try again later.";
+        public const string CaseNotFound = "Missing person case not found.";
+        public const string UserNotFound = "User not found.";
+        public const string InvalidCredentials = "Invalid email or password.";
+        public const string EmailAlreadyRegistered = "An account with this email already exists.";
+        public const string EmailNotConfirmed = "Please confirm your email address before logging in.";
+        public const string AccountDeactivated = "This account has been deactivated.";
+        public const string AccountLockedOut = "This account is temporarily locked after too many failed attempts. Please try again later.";
+        public const string InvalidRefreshToken = "The refresh token is invalid or has expired.";
+        public const string InvalidConfirmationLink = "The confirmation link is invalid or has expired.";
+        public const string InvalidResetLink = "The password reset link is invalid or has expired.";
+        public const string IncorrectCurrentPassword = "Your current password is incorrect.";
+        public const string IncorrectPassword = "The password you entered is incorrect.";
+        public const string InvalidImage = "Only JPG, PNG and WebP images up to 2 MB are allowed.";
+        public const string AccountIsNotActive = "Account is not active";
+    }
+}
