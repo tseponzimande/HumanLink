@@ -7,6 +7,7 @@
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("Database")));
 
+            #region Identity
             services.AddIdentityCore<User>(options =>
             {
                 options.Password.RequiredLength = 8;
@@ -14,9 +15,7 @@
                 options.Password.RequireUppercase = true;
                 options.Password.RequireLowercase = true;
                 options.Password.RequireNonAlphanumeric = false;
-
                 options.User.RequireUniqueEmail = true;
-
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
                 options.Lockout.AllowedForNewUsers = true;
@@ -27,12 +26,21 @@
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
+            #endregion
+
+            #region JWT settings + token service
             services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
             services.AddScoped<ITokenService, TokenService>();
 
+            #endregion
+
+            #region Email + app settings
             services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
             services.Configure<AppSettings>(configuration.GetSection(AppSettings.SectionName));
             services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IFileStorageService, LocalFileStorageService>();
+
+            #endregion
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped<ITokenRepository, TokenRepository>();

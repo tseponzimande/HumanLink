@@ -1,7 +1,4 @@
-﻿using HumanLink.Application.DTOs.Auth.Requests;
-using HumanLink.Application.DTOs.Auth.Response;
-
-namespace HumanLink.Application.Mapping
+﻿namespace HumanLink.Application.Mapping
 {
     public class MappingProfile : Profile
     {
@@ -13,7 +10,16 @@ namespace HumanLink.Application.Mapping
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.Email));
 
             CreateMap<User, UserDto>()
-                .ForMember(dest => dest.role, opt => opt.Ignore());
+                .ForMember(dest => dest, opt => opt.Ignore());
+
+            #endregion
+
+            #region Profile
+
+            CreateMap<User, ProfileDto>()
+                .ForMember(dest => dest.Roles, opt => opt.Ignore());
+
+            CreateMap<UpdateProfileDto, User>();
 
             #endregion
         }

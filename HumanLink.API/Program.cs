@@ -1,6 +1,5 @@
 var builder = WebApplication.CreateBuilder(args);
 
-#region Controllers
 builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(options =>
     {
@@ -18,20 +17,14 @@ builder.Services.AddControllers()
 
 builder.Services.AddOpenApi();
 
-#endregion
-
-#region Layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-#endregion
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
-#region JWT authentication
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-#endregion
-
-#region CORS
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
 {
@@ -41,18 +34,11 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
-#endregion
-
-#region Health checks
 builder.Services.AddHealthChecks();
 
-#endregion
 var app = builder.Build();
 
-#region Roles + admin user
 await DbSeeder.SeedAsync(app.Services);
-
-#endregion
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
@@ -67,6 +53,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 
 app.UseCors("AllowAngular");
 
