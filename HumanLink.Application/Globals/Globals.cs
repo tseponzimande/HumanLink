@@ -19,3 +19,4 @@ global using HumanLink.Application.DTOs.Auth.Requests;
 global using HumanLink.Application.Helpers;
 global using Microsoft.Extensions.Options;
 global using HumanLink.Application.DTOs.Auth.Response;
+global using HumanLink.Application.DTOs.Users;

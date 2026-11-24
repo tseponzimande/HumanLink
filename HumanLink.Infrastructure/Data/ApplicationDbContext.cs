@@ -1,6 +1,7 @@
 ﻿namespace HumanLink.Infrastructure.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentUserService currentUserService)
+        : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
     {
         #region Configure Tables
 
@@ -54,6 +55,7 @@
         private void ApplyAuditInfo()
         {
             var now = DateTime.UtcNow;
+            var userId = currentUserService.UserId;
 
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
             {
@@ -61,11 +63,14 @@
                 {
                     case EntityState.Added:
                         entry.Entity.CreatedAt = now;
+                        entry.Entity.CreatedBy ??= userId;
                         break;
 
                     case EntityState.Modified:
-                        entry.Property(e => e.CreatedAt).IsModified = false; 
+                        entry.Property(e => e.CreatedAt).IsModified = false;
+                        entry.Property(e => e.CreatedBy).IsModified = false;
                         entry.Entity.UpdatedAt = now;
+                        entry.Entity.UpdatedBy = userId;
                         break;
 
                     case EntityState.Deleted:
@@ -73,6 +78,7 @@
                         entry.Entity.IsDeleted = true;
                         entry.Entity.DeletedAt = now;
                         entry.Entity.UpdatedAt = now;
+                        entry.Entity.UpdatedBy = userId;
                         break;
                 }
             }
@@ -94,3 +100,4 @@
         #endregion
     }
 }
+

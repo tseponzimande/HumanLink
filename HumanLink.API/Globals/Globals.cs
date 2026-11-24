@@ -19,3 +19,5 @@ global using HumanLink.Application.DTOs.Auth;
 global using Microsoft.AspNetCore.Authorization;
 global using HumanLink.Application.DTOs.Auth.Requests;
 global using HumanLink.Application.DTOs.Auth.Response;
+global using HumanLink.Application.DTOs.Users;
+global using HumanLink.API.Services;

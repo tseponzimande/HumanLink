@@ -18,5 +18,8 @@
         public const string InvalidConfirmationLink = "The confirmation link is invalid or has expired.";
         public const string InvalidResetLink = "The password reset link is invalid or has expired.";
         public const string IncorrectCurrentPassword = "Your current password is incorrect.";
+        public const string IncorrectPassword = "The password you entered is incorrect.";
+        public const string InvalidImage = "Only JPG, PNG and WebP images up to 2 MB are allowed.";
+        public const string AccountIsNotActive = "Account is not active";
     }
 }
