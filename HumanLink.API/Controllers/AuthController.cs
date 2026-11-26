@@ -18,8 +18,7 @@
         {
             var user = await authService.RegisterAsync(dto, cancellationToken);
 
-            return StatusCode(StatusCodes.Status201Created,
-                ApiResponse<UserDto>.SuccessResponse(user, "Registration successful."));
+            return StatusCode(StatusCodes.Status201Created, ApiResponse<UserDto>.SuccessResponse(user, "Registration successful."));
         }
 
         /// <summary>
@@ -139,8 +138,7 @@
         {
             await accountService.ForgotPasswordAsync(dto.Email, cancellationToken);
 
-            return Ok(ApiResponse<object>.MessageResponse(
-                "If an account with that email exists, a password reset link has been sent."));
+            return Ok(ApiResponse<object>.MessageResponse("If an account with that email exists, a password reset link has been sent."));
         }
 
         /// <summary>

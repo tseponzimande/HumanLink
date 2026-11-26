@@ -30,3 +30,5 @@ global using MimeKit;
 global using MailKit;
 global using HumanLink.Application.DTOs.Auth.Response;
 global using Microsoft.Extensions.Hosting;
+global using HumanLink.Application.DTOs.Admin;
+global using HumanLink.Application.DTOs.Common;
