@@ -20,3 +20,5 @@ global using HumanLink.Application.Helpers;
 global using Microsoft.Extensions.Options;
 global using HumanLink.Application.DTOs.Auth.Response;
 global using HumanLink.Application.DTOs.Users;
+global using HumanLink.Application.DTOs.Common;
+global using HumanLink.Application.DTOs.Admin;

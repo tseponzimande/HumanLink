@@ -22,6 +22,14 @@
             CreateMap<UpdateProfileDto, User>();
 
             #endregion
+
+            #region Admin
+
+            CreateMap<User, AdminUserDto>()
+                .ForMember(dest => dest.Roles, opt => opt.Ignore())
+                .ForMember(dest => dest.IsLockedOut, opt => opt.MapFrom(src => src.LockoutEnd != null && src.LockoutEnd > DateTimeOffset.UtcNow));
+
+            #endregion
         }
     }
 }

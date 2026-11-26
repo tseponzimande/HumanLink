@@ -19,7 +19,10 @@
         public const string InvalidResetLink = "The password reset link is invalid or has expired.";
         public const string IncorrectCurrentPassword = "Your current password is incorrect.";
         public const string IncorrectPassword = "The password you entered is incorrect.";
+        public const string InvalidRole = "One or more roles are not valid.";
+        public const string CannotRemoveOwnAdminRole = "You cannot remove your own Admin role.";
+        public const string CannotDeactivateSelf = "You cannot deactivate your own account from the admin area.";
+        public const string LastAdmin = "This action would leave the platform without an active Admin.";
         public const string InvalidImage = "Only JPG, PNG and WebP images up to 2 MB are allowed.";
-        public const string AccountIsNotActive = "Account is not active";
     }
 }

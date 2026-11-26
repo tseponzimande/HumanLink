@@ -6,6 +6,8 @@
 
         ITokenRepository Token { get; }
 
+        IUserRepository User { get; }
+
         #endregion
 
         #region Methods
