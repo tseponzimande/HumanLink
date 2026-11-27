@@ -6,7 +6,8 @@
         #region Configure Tables
 
         public DbSet<RefreshToken> RefreshTokens { get; set; } = null!;
-
+        public DbSet<MissingPersonCase> MissingPersonCases { get; set; } = null!;
+        public DbSet<CasePhoto> CasePhotos { get; set; } = null!;
 
         #endregion
 
@@ -100,4 +101,3 @@
         #endregion
     }
 }
-
