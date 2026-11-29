@@ -22,3 +22,5 @@ global using HumanLink.Application.DTOs.Auth.Response;
 global using HumanLink.Application.DTOs.Users;
 global using HumanLink.API.Services;
 global using HumanLink.Application.DTOs.Admin;
+global using HumanLink.Application.DTOs.Cases;
+global using System.Text.Json.Serialization;

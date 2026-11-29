@@ -9,6 +9,8 @@
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IAccountService, AccountService>();
             services.AddScoped<IProfileService, ProfileService>();
+            services.AddScoped<IAdminUserService, AdminUserService>();
+            services.AddScoped<IMyCaseService, MyCaseService>();
 
             return services;
         }

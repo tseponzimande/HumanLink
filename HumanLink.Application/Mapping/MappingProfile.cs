@@ -10,7 +10,7 @@
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.Email));
 
             CreateMap<User, UserDto>()
-                .ForMember(dest => dest, opt => opt.Ignore());
+                .ForMember(dest => dest.role, opt => opt.Ignore());
 
             #endregion
 
@@ -27,9 +27,31 @@
 
             CreateMap<User, AdminUserDto>()
                 .ForMember(dest => dest.Roles, opt => opt.Ignore())
-                .ForMember(dest => dest.IsLockedOut, opt => opt.MapFrom(src => src.LockoutEnd != null && src.LockoutEnd > DateTimeOffset.UtcNow));
+                .ForMember(dest => dest.IsLockedOut,
+                    opt => opt.MapFrom(src => src.LockoutEnd != null && src.LockoutEnd > DateTimeOffset.UtcNow));
 
             #endregion
+
+            #region Cases
+
+            CreateMap<SaveCaseDto, MissingPersonCase>()
+                .ForMember(dest => dest.Gender, opt => opt.Ignore())
+                .ForMember(dest => dest.Category, opt => opt.Ignore())
+                .ForMember(dest => dest.AgeWhenMissing, opt => opt.Ignore())
+                .ForMember(dest => dest.LastSeenAt, opt => opt.Ignore());
+
+            CreateMap<CasePhoto, CasePhotoDto>();
+
+            CreateMap<MissingPersonCase, CaseDetailsDto>()
+                .ForMember(dest => dest.CanEdit, opt => opt.Ignore())
+                .ForMember(dest => dest.CanDelete, opt => opt.Ignore());
+
+            CreateMap<MissingPersonCase, MyCaseListItemDto>()
+                .ForMember(dest => dest.MainPhotoUrl, opt => opt.MapFrom(src =>
+                src.Photos.Where(p => p.IsMain).Select(p => p.PhotoUrl).FirstOrDefault() ?? src.Photos.Select(p => p.PhotoUrl).FirstOrDefault()));
+
+            #endregion
+
         }
     }
 }

@@ -22,3 +22,5 @@ global using HumanLink.Application.DTOs.Auth.Response;
 global using HumanLink.Application.DTOs.Users;
 global using HumanLink.Application.DTOs.Common;
 global using HumanLink.Application.DTOs.Admin;
+global using HumanLink.Domain.Enums;
+global using HumanLink.Application.DTOs.Cases;

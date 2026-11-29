@@ -1,6 +1,10 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    })
     .ConfigureApiBehaviorOptions(options =>
     {
         options.InvalidModelStateResponseFactory = context =>
@@ -10,8 +14,7 @@ builder.Services.AddControllers()
                 .SelectMany(e => e.Value!.Errors.Select(x => x.ErrorMessage))
                 .ToList();
 
-            return new BadRequestObjectResult(
-                ApiResponse<object>.FailureResponse(ErrorMessages.ValidationFailed, errors));
+            return new BadRequestObjectResult(ApiResponse<object>.FailureResponse(ErrorMessages.ValidationFailed, errors));
         };
     });
 
@@ -47,7 +50,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "HumanLink API v1");
+        options.SwaggerEndpoint("/openapi/v1.json", "HumanLink API Documentation v1");
         options.RoutePrefix = "swagger";
     });
 }
