@@ -18,26 +18,17 @@
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
                 options.Lockout.AllowedForNewUsers = true;
+
                 options.SignIn.RequireConfirmedEmail = true;
             })
                 .AddRoles<IdentityRole<Guid>>()
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
-            services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
-            services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
-            services.Configure<AppSettings>(configuration.GetSection(AppSettings.SectionName));
-
-            services.AddScoped<ITokenService, TokenService>();
-            services.AddScoped<IEmailService, EmailService>();
-            services.AddScoped<IFileStorageService, LocalFileStorageService>();
-
-
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ITokenRepository, TokenRepository>();
             services.AddScoped<IMissingPersonCaseRepository, MissingPersonCaseRepository>();
-
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 

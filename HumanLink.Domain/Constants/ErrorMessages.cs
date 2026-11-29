@@ -24,5 +24,6 @@
         public const string CannotDeactivateSelf = "You cannot deactivate your own account from the admin area.";
         public const string LastAdmin = "This action would leave the platform without an active Admin.";
         public const string InvalidImage = "Only JPG, PNG and WebP images up to 2 MB are allowed.";
+        public const string TooManyRequests = "You are sending too many requests. Please wait a while and try again.";
     }
 }
