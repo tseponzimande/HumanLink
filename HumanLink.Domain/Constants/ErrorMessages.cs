@@ -31,5 +31,6 @@
         public const string ChildCategoryAgeMismatch = "The Child category is only for people under 18.";
         public const string AdultCategoryAgeMismatch = "The Adult and Elderly categories are for people aged 18 or older.";
         public const string InvalidImage = "Only JPG, PNG and WebP images up to 2 MB are allowed.";
+        public const string TooManyRequests = "You are sending too many requests. Please wait a while and try again.";
     }
 }
