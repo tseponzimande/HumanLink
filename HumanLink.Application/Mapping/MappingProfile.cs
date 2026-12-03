@@ -43,12 +43,15 @@
             CreateMap<CasePhoto, CasePhotoDto>();
 
             CreateMap<MissingPersonCase, CaseDetailsDto>()
+                .ForMember(dest => dest.Photos, opt => opt.MapFrom(src =>
+                    src.Photos.OrderByDescending(p => p.IsMain).ThenBy(p => p.CreatedAt)))
                 .ForMember(dest => dest.CanEdit, opt => opt.Ignore())
                 .ForMember(dest => dest.CanDelete, opt => opt.Ignore());
 
             CreateMap<MissingPersonCase, MyCaseListItemDto>()
                 .ForMember(dest => dest.MainPhotoUrl, opt => opt.MapFrom(src =>
-                src.Photos.Where(p => p.IsMain).Select(p => p.PhotoUrl).FirstOrDefault() ?? src.Photos.Select(p => p.PhotoUrl).FirstOrDefault()));
+                    src.Photos.Where(p => p.IsMain).Select(p => p.PhotoUrl).FirstOrDefault()
+                    ?? src.Photos.Select(p => p.PhotoUrl).FirstOrDefault()));
 
             #endregion
 

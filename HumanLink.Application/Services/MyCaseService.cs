@@ -1,6 +1,9 @@
 ﻿namespace HumanLink.Application.Services
 {
-    public class MyCaseService(IUnitOfWork unitOfWork, IMapper mapper, IFileStorageService fileStorage) : IMyCaseService
+    public class MyCaseService(
+        IUnitOfWork unitOfWork,
+        IMapper mapper,
+        IFileStorageService fileStorage) : IMyCaseService
     {
         #region Properties and fields
 
@@ -16,7 +19,8 @@
         {
             ValidateAndNormalize(dto);
 
-            var pendingCount = await _unitOfWork.MissingPersonCase.CountAsync(c => c.OwnerId == ownerId && c.Status == CaseStatus.PendingReview, cancellationToken);
+            var pendingCount = await _unitOfWork.MissingPersonCase.CountAsync(
+            c => c.OwnerId == ownerId && c.Status == CaseStatus.PendingReview, cancellationToken);
 
             if (pendingCount >= CaseRules.MaxPendingCasesPerUser)
                 throw new BadRequestException(ErrorMessages.TooManyPendingCases);
@@ -109,11 +113,9 @@
 
         #region Helpers
 
-        private static bool CanEdit(CaseStatus status) =>
-            status is CaseStatus.PendingReview or CaseStatus.Active or CaseStatus.Rejected;
+        private static bool CanEdit(CaseStatus status) => CaseStatusRules.CanOwnerEdit(status);
 
-        private static bool CanDelete(CaseStatus status) =>
-            status is CaseStatus.PendingReview or CaseStatus.Rejected;
+        private static bool CanDelete(CaseStatus status) => CaseStatusRules.CanOwnerDelete(status);
 
         private async Task<MissingPersonCase> GetOwnedCaseAsync(Guid ownerId, Guid caseId, CancellationToken cancellationToken)
         {
@@ -166,7 +168,9 @@
             dto.ContactEmail = NullIfEmpty(dto.ContactEmail);
 
             var lastSeen = dto.LastSeenAt!.Value;
-            lastSeen = lastSeen.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(lastSeen, DateTimeKind.Utc) : lastSeen.ToUniversalTime();
+            lastSeen = lastSeen.Kind == DateTimeKind.Unspecified
+                ? DateTime.SpecifyKind(lastSeen, DateTimeKind.Utc)
+                : lastSeen.ToUniversalTime();
 
             if (lastSeen > DateTime.UtcNow.AddMinutes(5))
                 throw new BadRequestException(ErrorMessages.LastSeenInFuture);
