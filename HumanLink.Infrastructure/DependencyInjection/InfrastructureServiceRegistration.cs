@@ -29,7 +29,7 @@
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ITokenRepository, TokenRepository>();
             services.AddScoped<IMissingPersonCaseRepository, MissingPersonCaseRepository>();
-
+            services.AddScoped<ICasePhotoRepository, CasePhotoRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
