@@ -7,5 +7,8 @@
 
         public static bool CanOwnerDelete(CaseStatus status) =>
             status is CaseStatus.PendingReview or CaseStatus.Rejected;
+
+        public static bool IsPubliclyVisible(CaseStatus status) =>
+            status is CaseStatus.Active or CaseStatus.FoundSafe;
     }
 }

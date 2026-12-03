@@ -9,6 +9,7 @@
         public DbSet<MissingPersonCase> MissingPersonCases { get; set; } = null!;
         public DbSet<CasePhoto> CasePhotos { get; set; } = null!;
 
+
         #endregion
 
         #region Model configuration
@@ -25,6 +26,8 @@
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
         {
             configurationBuilder.Properties<Enum>().HaveConversion<string>();
+            configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+            configurationBuilder.Properties<DateTime?>().HaveConversion<NullableUtcDateTimeConverter>();
         }
 
         private static void ApplySoftDeleteFilter(ModelBuilder modelBuilder)
