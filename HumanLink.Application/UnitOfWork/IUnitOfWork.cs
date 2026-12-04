@@ -5,6 +5,9 @@
         #region Properties and fields
 
         ITokenRepository Token { get; }
+        IUserRepository User { get; }
+        IMissingPersonCaseRepository MissingPersonCase { get; }
+        ICasePhotoRepository CasePhoto { get; }
 
         #endregion
 

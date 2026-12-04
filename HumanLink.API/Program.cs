@@ -1,6 +1,10 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    })
     .ConfigureApiBehaviorOptions(options =>
     {
         options.InvalidModelStateResponseFactory = context =>
@@ -10,20 +14,18 @@ builder.Services.AddControllers()
                 .SelectMany(e => e.Value!.Errors.Select(x => x.ErrorMessage))
                 .ToList();
 
-            return new BadRequestObjectResult(
-                ApiResponse<object>.FailureResponse(ErrorMessages.ValidationFailed, errors));
+            return new BadRequestObjectResult(ApiResponse<object>.FailureResponse(ErrorMessages.ValidationFailed, errors));
         };
     });
 
 builder.Services.AddOpenApi();
 
-builder.Services.AddApplication();
+builder.Services.AddApplication(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
-
 builder.Services.AddJwtAuthentication(builder.Configuration);
+
+builder.Services.AddApiRateLimiting(builder.Configuration);
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
@@ -47,7 +49,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/openapi/v1.json", "HumanLink API v1");
+        options.SwaggerEndpoint("/openapi/v1.json", "HumanLink API Documentation v1");
         options.RoutePrefix = "swagger";
     });
 }
@@ -57,9 +59,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseCors("AllowAngular");
-
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapControllers();
 app.MapHealthChecks("/health");

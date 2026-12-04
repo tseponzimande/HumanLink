@@ -7,7 +7,6 @@
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(configuration.GetConnectionString("Database")));
 
-            #region Identity
             services.AddIdentityCore<User>(options =>
             {
                 options.Password.RequiredLength = 8;
@@ -26,24 +25,11 @@
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
-            #endregion
-
-            #region JWT settings + token service
-            services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
-            services.AddScoped<ITokenService, TokenService>();
-
-            #endregion
-
-            #region Email + app settings
-            services.Configure<EmailSettings>(configuration.GetSection(EmailSettings.SectionName));
-            services.Configure<AppSettings>(configuration.GetSection(AppSettings.SectionName));
-            services.AddScoped<IEmailService, EmailService>();
-            services.AddScoped<IFileStorageService, LocalFileStorageService>();
-
-            #endregion
-
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ITokenRepository, TokenRepository>();
+            services.AddScoped<IMissingPersonCaseRepository, MissingPersonCaseRepository>();
+            services.AddScoped<ICasePhotoRepository, CasePhotoRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
