@@ -14,17 +14,31 @@ public static class EmailTemplates
         return BuildEmail("Reset your password", "ResetPassword.html", firstName, link);
     }
 
-    private static string BuildEmail(string subject, string templateName, string firstName, string link)
+    public static string CaseApproved(string ownerFirstName, string caseNumber, string personName, string link)
+    {
+        return BuildEmail("Your case has been approved", "CaseApproved.html", ownerFirstName, link, caseNumber, personName);
+    }
+
+    public static string CaseRejected(string ownerFirstName, string caseNumber, string personName, string reason, string link)
+    {
+        return BuildEmail("Your case needs an update", "CaseRejected.html", ownerFirstName, link, caseNumber, personName, reason);
+    }
+
+    private static string BuildEmail(string subject, string templateName, string firstName, string link, string caseNumber = "", string personName = "", string reason = "")
     {
         var baseTemplate = File.ReadAllText(Path.Combine(TemplatesPath, "BaseTemplate.html"));
 
         var contentTemplate = File.ReadAllText(Path.Combine(TemplatesPath, templateName));
 
-        contentTemplate = contentTemplate.Replace("{{FirstName}}", WebUtility.HtmlEncode(firstName))
-            .Replace("{{Link}}", WebUtility.HtmlEncode(link));
+        contentTemplate = contentTemplate
+            .Replace("{{FirstName}}", WebUtility.HtmlEncode(firstName))
+            .Replace("{{Link}}", WebUtility.HtmlEncode(link))
+            .Replace("{{CaseNumber}}", WebUtility.HtmlEncode(caseNumber))
+            .Replace("{{PersonName}}", WebUtility.HtmlEncode(personName))
+            .Replace("{{Reason}}", WebUtility.HtmlEncode(reason));
 
-        return baseTemplate.Replace("{{Subject}}", WebUtility.HtmlEncode(subject))
+        return baseTemplate
+            .Replace("{{Subject}}", WebUtility.HtmlEncode(subject))
             .Replace("{{Content}}", contentTemplate);
     }
 }
-

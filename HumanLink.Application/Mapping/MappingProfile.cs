@@ -42,7 +42,6 @@
 
             CreateMap<CasePhoto, CasePhotoDto>();
 
-
             CreateMap<MissingPersonCase, CaseDetailsDto>()
                 .ForMember(dest => dest.Photos, opt => opt.MapFrom(src =>
                     src.Photos.OrderByDescending(p => p.IsMain).ThenBy(p => p.CreatedAt)))
@@ -65,7 +64,6 @@
                 .ForMember(dest => dest.DaysMissing, opt => opt.MapFrom(src =>
                     (int)Math.Max(0, Math.Floor((DateTime.UtcNow - src.LastSeenAt).TotalDays))));
 
-
             CreateMap<MissingPersonCase, PublicCaseDetailsDto>()
                 .ForMember(dest => dest.Photos, opt => opt.MapFrom(src =>
                     src.Photos.OrderByDescending(p => p.IsMain).ThenBy(p => p.CreatedAt)))
@@ -74,6 +72,20 @@
                 .ForMember(dest => dest.ContactPhone, opt => opt.Ignore())
                 .ForMember(dest => dest.ContactEmail, opt => opt.Ignore())
                 .ForMember(dest => dest.DaysMissing, opt => opt.Ignore());
+
+            #endregion
+
+            #region Moderation
+
+            CreateMap<MissingPersonCase, ModerationCaseListItemDto>()
+                .ForMember(dest => dest.OwnerName, opt => opt.MapFrom(src => src.Owner.FirstName + " " + src.Owner.LastName))
+                .ForMember(dest => dest.PhotoCount, opt => opt.MapFrom(src => src.Photos.Count))
+                .ForMember(dest => dest.MainPhotoUrl, opt => opt.MapFrom(src =>
+                    src.Photos.Where(p => p.IsMain).Select(p => p.PhotoUrl).FirstOrDefault()
+                    ?? src.Photos.Select(p => p.PhotoUrl).FirstOrDefault()));
+
+            CreateMap<User, CaseOwnerDto>()
+                .ForMember(dest => dest.FullName, opt => opt.MapFrom(src => src.FirstName + " " + src.LastName));
 
             #endregion
         }

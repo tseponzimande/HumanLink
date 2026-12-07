@@ -35,3 +35,4 @@ global using HumanLink.Application.DTOs.Cases;
 global using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 global using HumanLink.Infrastructure.Data.Converters;
 global using HumanLink.Domain.Enums;
+global using HumanLink.Application.DTOs.Moderation;
