@@ -36,3 +36,4 @@ global using Microsoft.Extensions.Hosting;
 global using HumanLink.Application.DTOs.Admin;
 global using HumanLink.Domain.Enums;
 global using HumanLink.Application.DTOs.Cases;
+global using HumanLink.Application.DTOs.Moderation;

@@ -1,6 +1,7 @@
 ﻿namespace HumanLink.Infrastructure.Repositories
 {
-    public class MissingPersonCaseRepository(ApplicationDbContext context) : GenericRepository<MissingPersonCase>(context), IMissingPersonCaseRepository
+    public class MissingPersonCaseRepository(ApplicationDbContext context)
+        : GenericRepository<MissingPersonCase>(context), IMissingPersonCaseRepository
     {
         private const int MaxSearchWords = 5;
 
@@ -143,6 +144,63 @@
                 PageSize = query.PageSize,
                 TotalCount = totalCount
             };
+        }
+
+        public async Task<PagedResult<MissingPersonCase>> GetModerationPagedAsync(ModerationCaseQueryParams query, CancellationToken cancellationToken = default)
+        {
+            var status = query.Status ?? CaseStatus.PendingReview;
+
+            IQueryable<MissingPersonCase> cases = _dbSet
+                .AsNoTracking()
+                .Include(c => c.Photos)
+                .Include(c => c.Owner)
+                .Where(c => c.Status == status);
+
+            if (!string.IsNullOrWhiteSpace(query.Search))
+            {
+                var words = query.Search
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Take(MaxSearchWords);
+
+                foreach (var word in words)
+                {
+                    var term = word;
+                    cases = cases.Where(c =>
+                        c.FirstName.Contains(term) ||
+                        c.LastName.Contains(term) ||
+                        c.CaseNumber.Contains(term) ||
+                        c.City.Contains(term) ||
+                        (c.Owner.Email != null && c.Owner.Email.Contains(term)));
+                }
+            }
+
+            var totalCount = await cases.CountAsync(cancellationToken);
+
+            cases = status == CaseStatus.PendingReview
+                ? cases.OrderBy(c => c.CreatedAt).ThenBy(c => c.Id)
+                : cases.OrderByDescending(c => c.CreatedAt).ThenBy(c => c.Id);
+
+            var items = await cases
+                .Skip((query.PageNumber - 1) * query.PageSize)
+                .Take(query.PageSize)
+                .ToListAsync(cancellationToken);
+
+            return new PagedResult<MissingPersonCase>
+            {
+                Items = items,
+                PageNumber = query.PageNumber,
+                PageSize = query.PageSize,
+                TotalCount = totalCount
+            };
+        }
+
+        public async Task<MissingPersonCase?> GetForModerationAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet
+                .Include(c => c.Photos)
+                .Include(c => c.Owner)
+                .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
         }
     }
 }

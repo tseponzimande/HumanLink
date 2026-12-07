@@ -30,6 +30,10 @@
         public const string DateOfBirthInFuture = "The date of birth cannot be in the future.";
         public const string ChildCategoryAgeMismatch = "The Child category is only for people under 18.";
         public const string AdultCategoryAgeMismatch = "The Adult and Elderly categories are for people aged 18 or older.";
+        public const string CaseNotPendingReview = "Only cases waiting for review can be approved.";
+        public const string CaseCannotBeRejected = "Only pending or active cases can be rejected.";
+        public const string CaseNeedsPhoto = "A case needs at least one photo before it can be approved. Reject it with a reason so the owner can add one.";
+        public const string CannotReviewOwnCase = "You cannot review your own case. Another moderator has to do it.";
         public const string InvalidAgeRange = "The minimum age cannot be greater than the maximum age.";
         public const string InvalidDateRange = "The 'last seen from' date cannot be after the 'last seen to' date.";
         public const string PhotoNotFound = "Photo not found.";

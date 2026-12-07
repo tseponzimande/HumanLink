@@ -14,6 +14,7 @@ namespace HumanLink.Domain.Entities
 
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
+        public string FullName => FirstName + LastName;
         public string? Nickname { get; set; }
         public int AgeWhenMissing { get; set; }
         public DateOnly? DateOfBirth { get; set; }
