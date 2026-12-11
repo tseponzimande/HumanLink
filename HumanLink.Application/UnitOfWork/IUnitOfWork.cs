@@ -4,10 +4,11 @@
     {
         #region Properties and fields
 
-        ITokenRepository Token { get; }
         IUserRepository User { get; }
+        ITokenRepository Token { get; }
         IMissingPersonCaseRepository MissingPersonCase { get; }
         ICasePhotoRepository CasePhoto { get; }
+        ICaseStatusHistoryRepository CaseStatusHistory { get; }
 
         #endregion
 

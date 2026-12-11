@@ -30,6 +30,7 @@
         public const string DateOfBirthInFuture = "The date of birth cannot be in the future.";
         public const string ChildCategoryAgeMismatch = "The Child category is only for people under 18.";
         public const string AdultCategoryAgeMismatch = "The Adult and Elderly categories are for people aged 18 or older.";
+        public const string CloseNoteRequired = "Please say why the case is being closed (at least 5 characters).";
         public const string CaseNotPendingReview = "Only cases waiting for review can be approved.";
         public const string CaseCannotBeRejected = "Only pending or active cases can be rejected.";
         public const string CaseNeedsPhoto = "A case needs at least one photo before it can be approved. Reject it with a reason so the owner can add one.";
