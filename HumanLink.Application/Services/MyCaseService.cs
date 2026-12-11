@@ -20,7 +20,7 @@
             ValidateAndNormalize(dto);
 
             var pendingCount = await _unitOfWork.MissingPersonCase.CountAsync(
-            c => c.OwnerId == ownerId && c.Status == CaseStatus.PendingReview, cancellationToken);
+                c => c.OwnerId == ownerId && c.Status == CaseStatus.PendingReview, cancellationToken);
 
             if (pendingCount >= CaseRules.MaxPendingCasesPerUser)
                 throw new BadRequestException(ErrorMessages.TooManyPendingCases);
@@ -28,12 +28,16 @@
             var missingCase = new MissingPersonCase
             {
                 OwnerId = ownerId,
-                Status = CaseStatus.PendingReview
+                Status = CaseStatus.PendingReview 
             };
 
             ApplyDto(dto, missingCase);
 
             await _unitOfWork.MissingPersonCase.AddAsync(missingCase, cancellationToken);
+
+            await _unitOfWork.CaseStatusHistory.AddAsync(
+                CaseHistoryFactory.Create(missingCase.Id, null, CaseStatus.PendingReview), cancellationToken);
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return BuildDetails(missingCase);
@@ -78,6 +82,9 @@
 
             if (missingCase.Status == CaseStatus.Rejected)
             {
+                await _unitOfWork.CaseStatusHistory.AddAsync(
+                    CaseHistoryFactory.Create(missingCase.Id, CaseStatus.Rejected, CaseStatus.PendingReview), cancellationToken);
+
                 missingCase.Status = CaseStatus.PendingReview;
                 missingCase.RejectionReason = null;
                 missingCase.ReviewedById = null;
@@ -154,7 +161,6 @@
             dto.LastSeenPlace = dto.LastSeenPlace.Trim();
             dto.ContactName = dto.ContactName.Trim();
             dto.ContactPhone = dto.ContactPhone.Trim();
-
             dto.Nickname = NullIfEmpty(dto.Nickname);
             dto.Build = NullIfEmpty(dto.Build);
             dto.HairColour = NullIfEmpty(dto.HairColour);
@@ -168,9 +174,7 @@
             dto.ContactEmail = NullIfEmpty(dto.ContactEmail);
 
             var lastSeen = dto.LastSeenAt!.Value;
-            lastSeen = lastSeen.Kind == DateTimeKind.Unspecified
-                ? DateTime.SpecifyKind(lastSeen, DateTimeKind.Utc)
-                : lastSeen.ToUniversalTime();
+            lastSeen = lastSeen.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(lastSeen, DateTimeKind.Utc) : lastSeen.ToUniversalTime();
 
             if (lastSeen > DateTime.UtcNow.AddMinutes(5))
                 throw new BadRequestException(ErrorMessages.LastSeenInFuture);
